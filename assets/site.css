@@ -108,12 +108,11 @@ button,input,select,textarea{font:inherit;letter-spacing:inherit}
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#222}
 .hero .sl,.hero .sl img,.hero .sl picture{position:absolute;inset:0;width:100%;height:100%}
 .hero .sl img{object-fit:cover}
-.hero .sl>*{opacity:0;animation:hf 25s infinite}
-.hero .sl>:nth-child(1){opacity:1}
-.hero .sl>:nth-child(2){animation-delay:5s}.hero .sl>:nth-child(3){animation-delay:10s}.hero .sl>:nth-child(4){animation-delay:15s}.hero .sl>:nth-child(5){animation-delay:20s}
-@keyframes hf{0%{opacity:0}6%,20%{opacity:1}30%,100%{opacity:0}}
-.hero .sl>:nth-child(1){animation-name:hf1}
-@keyframes hf1{0%,20%{opacity:1}30%,92%{opacity:0}100%{opacity:1}}
+/* 現行HPと同じ動き：11秒かけて1.1倍に拡大、3秒で切り替え（1枚8秒×5枚） */
+.hero .sl>*{opacity:0;animation:hf 40s ease infinite,hz 40s linear infinite;will-change:transform,opacity}
+.hero .sl>:nth-child(1){animation-delay:-3s}.hero .sl>:nth-child(2){animation-delay:5s}.hero .sl>:nth-child(3){animation-delay:13s}.hero .sl>:nth-child(4){animation-delay:21s}.hero .sl>:nth-child(5){animation-delay:29s}
+@keyframes hf{0%{opacity:0}7.5%,20%{opacity:1}27.5%,100%{opacity:0}}
+@keyframes hz{0%{transform:scale(1)}27.5%,100%{transform:scale(1.1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.08) 40%,rgba(0,0,0,.3));pointer-events:none}
 .heromark{position:absolute;z-index:3;right:-242px;top:0;height:100vh;width:auto;max-width:none;pointer-events:none;display:flex;align-items:flex-end}
 .heromark img{height:91.174vh;width:auto;max-width:none;margin-bottom:-36px;opacity:.8}
@@ -308,11 +307,11 @@ button,input,select,textarea{font:inherit;letter-spacing:inherit}
 
 /* ---- recruit ---- */
 .rh{position:relative;height:clamp(560px,69.3vw,998px);background:var(--grad);overflow:hidden}
-.rh .sl>img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;animation:hr 20s infinite}
-.rh .sl>:nth-child(1){animation-name:hr1}
-.rh .sl>:nth-child(2){animation-delay:5s}.rh .sl>:nth-child(3){animation-delay:10s}.rh .sl>:nth-child(4){animation-delay:15s}
-@keyframes hr{0%{opacity:0}6%,25%{opacity:1}33%,100%{opacity:0}}
-@keyframes hr1{0%,25%{opacity:1}33%,92%{opacity:0}100%{opacity:1}}
+.rh .sl>img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);opacity:0;animation:hr 21.2s ease infinite,hrz 21.2s linear infinite;will-change:transform,opacity}
+/* 現行HPと同じ動き：8秒かけて1.1倍に拡大、1.3秒で切り替え（1枚5.3秒×4枚） */
+.rh .sl>:nth-child(1){animation-delay:-1.3s}.rh .sl>:nth-child(2){animation-delay:4s}.rh .sl>:nth-child(3){animation-delay:9.3s}.rh .sl>:nth-child(4){animation-delay:14.6s}
+@keyframes hr{0%{opacity:0}6.13%,25%{opacity:1}31.13%,100%{opacity:0}}
+@keyframes hrz{0%{transform:translateX(-50%) scale(1)}37.74%,100%{transform:translateX(-50%) scale(1.1)}}
 .rh .tx{position:absolute;left:0;right:0;bottom:33px;z-index:2;text-align:center}
 .rh .j{display:inline-block;background:#fff;padding:19px 30px 15px;font-size:clamp(20px,2.778vw,40px);line-height:1;font-weight:700;letter-spacing:.14em}
 .rh .e{margin-top:5px;font:600 clamp(38px,9.4vw,140px)/1 var(--fe);letter-spacing:.014em;-webkit-text-stroke-color:#fff}
