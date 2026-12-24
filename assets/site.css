@@ -381,13 +381,15 @@ button,input,select,textarea{font:inherit;letter-spacing:inherit}
 .cbtn{position:absolute;top:calc(clamp(240px,22vw,310px)*.3125);transform:translateY(-50%);z-index:4;width:52px;height:52px;border:0;background:#000;color:#fff;font:400 28px/1 var(--fe);cursor:pointer;padding:0;letter-spacing:0}
 .cbtn:hover{background:var(--link)}.cbtn[disabled]{opacity:.25;cursor:default}
 .cbtn.prev{left:0}.cbtn.next{right:0}
-/* PC・タブレット：左右の余白をそろえ、4枚（狭い画面は3枚）をちょうど収める */
+/* PC・タブレット：左右の余白をそろえ、PCは5枚（狭い画面は4枚・3枚）をちょうど収める */
 @media(min-width:768px){
-  .carousel{--n:4;--cw:calc((100cqw - (var(--n) - 1)*28px)/var(--n));container-type:inline-size;width:min(1280px,100% - 140px);margin-inline:auto}
+  .carousel{--n:5;--cw:calc((100cqw - (var(--n) - 1)*28px)/var(--n));container-type:inline-size;width:min(1640px,100% - 140px);margin-inline:auto}
   .ctrack{scroll-snap-type:x mandatory}
   .nl.car{padding:0}.nl.car li{width:var(--cw);scroll-snap-align:start}
   .cbtn{top:calc(var(--cw)*.3125)}.cbtn.prev{left:-62px}.cbtn.next{right:-62px}
 }
+@media(min-width:768px) and (max-width:1599px){.nl.car h3{font-size:15px;letter-spacing:.04em}.nl.car .meta{gap:10px}}
+@media(min-width:1000px) and (max-width:1199px){.carousel{--n:4}}
 @media(min-width:768px) and (max-width:999px){.carousel{--n:3}}
 .pager{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:78px;font-size:18px;font-weight:700}
 .pager a{padding:8px 14px}.pager a:hover{background:#000;color:#fff}
