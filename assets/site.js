@@ -14,7 +14,8 @@
   try{closed=sessionStorage.getItem('fbn')==='0';}catch(e){}
   var onS=function(){
     var y=window.scrollY;
-    if(hero)b.classList.toggle('at-hero',y<hero.offsetHeight-60);
+    b.classList.toggle('stuck',y>120); // メニューを画面上部に固定
+    if(hero)b.classList.toggle('at-hero',y<=120);
     if(fbn)fbn.classList.toggle('on',!closed&&y>300);
   };
   window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);onS();
